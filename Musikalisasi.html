@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Musicalisasi - Profil & Karya</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: Arial, sans-serif; }
+    body { background: #f4f7fb; color: #1f2937; line-height: 1.6; }
+    header {
+      background: linear-gradient(135deg, #1d4ed8, #3b82f6);
+      color: #fff;
+      padding: 40px 20px;
+      text-align: center;
+    }
+    nav {
+      background: #fff;
+      padding: 12px 20px;
+      display: flex;
+      justify-content: center;
+      gap: 20px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.06);
+      position: sticky;
+      top: 0;
+    }
+    nav a { text-decoration: none; color: #1d4ed8; font-weight: bold; }
+    .container { max-width: 900px; margin: 30px auto; padding: 0 20px; display: grid; gap: 20px; }
+    .card {
+      background: #fff;
+      padding: 24px;
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+    }
+    .card h2 { color: #1d4ed8; margin-bottom: 10px; font-size: 1.3rem; }
+    ul { padding-left: 20px; }
+    footer { text-align: center; padding: 24px; color: #6b7280; font-size: 0.9rem; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Musicalisasi</h1>
+    <p>Profil, Kemampuan Akademik, Karya, dan Eksplorasi Musik</p>
+  </header>
+
+  <nav>
+    <a href="#profil">Profil</a>
+    <a href="#akademik">Akademik</a>
+    <a href="#karya">Karya</a>
+    <a href="#musik">Musik</a>
+  </nav>
+
+  <div class="container">
+    <section id="profil" class="card">
+      <h2>Profil</h2>
+      <p>Halo! Saya adalah pelajar yang tertarik pada bidang informatika, kreativitas digital, dan permainan gitar akustik/elektrik.</p>
+    </section>
+
+    <section id="akademik" class="card">
+      <h2>Kemampuan Akademik</h2>
+      <ul>
+        <li>Dasar Pemrograman (C++, HTML/CSS, Logika Algoritma)</li>
+        <li>Mikrokontroler & Sensor (Arduino, HC-SR04)</li>
+        <li>Penulisan & Presentasi Proyek Informatika</li>
+      </ul>
+    </section>
+
+    <section id="karya" class="card">
+      <h2>Karya</h2>
+      <ul>
+        <li><strong>Simulasi Lampu Lalu Lintas:</strong> Pengaturan urutan LED berbasis logika waktu.</li>
+        <li><strong>Pengukur Jarak Ultrasonik:</strong> Pembacaan jarak objek menggunakan sensor HC-SR04.</li>
+        <li><strong>Panduan Chord Gitar:</strong> Referensi chord dasar dan teknik jari.</li>
+      </ul>
+    </section>
+
+    <section id="musik" class="card">
+      <h2>Musik & Gitar</h2>
+      <p>Musik membantu melatih ritme, fokus, dan kreativitas. Saya sering berlatih progresi chord seperti C - G - Am - F serta aransemen lagu akustik.</p>
+    </section>
+  </div>
+
+  <footer>
+    &copy; 2026 Proyek Informatika - Musicalisasi
+  </footer>
+</body>
+</html>

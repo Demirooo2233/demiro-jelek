@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CHORDS Gitar - Jenis, Contoh & Cara Memegang</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: Arial, sans-serif; }
+    body { background: #ecfdf5; color: #064e3b; padding: 24px; }
+    .wrap { max-width: 820px; margin: 0 auto; }
+    h1 { text-align: center; margin-bottom: 8px; }
+    p.sub { text-align: center; color: #047857; margin-bottom: 24px; }
+    .buttons { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-bottom: 24px; }
+    button {
+      padding: 10px 18px;
+      border: none;
+      border-radius: 8px;
+      background: #059669;
+      color: #fff;
+      font-weight: bold;
+      cursor: pointer;
+    }
+    button:hover { background: #047857; }
+    .box {
+      background: #fff;
+      padding: 24px;
+      border-radius: 14px;
+      box-shadow: 0 6px 18px rgba(0,0,0,0.06);
+    }
+    .box h2 { margin-bottom: 12px; color: #065f46; }
+    .detail { margin-top: 12px; line-height: 1.6; }
+    pre {
+      background: #f0fdf4;
+      padding: 14px;
+      border-radius: 8px;
+      margin-top: 12px;
+      overflow-x: auto;
+      font-size: 0.95rem;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <h1>CHORDS Gitar</h1>
+    <p class="sub">Jenis dan contoh chord serta cara memegang gitar berdasarkan chord</p>
+
+    <div class="buttons">
+      <button onclick="tampilChord('C')">Chord C Mayor</button>
+      <button onclick="tampilChord('G')">Chord G Mayor</button>
+      <button onclick="tampilChord('Am')">Chord A Minor</button>
+      <button onclick="tampilChord('F')">Chord F Mayor</button>
+    </div>
+
+    <div class="box" id="panel">
+      <h2 id="judul">Chord C Mayor (Open Chord)</h2>
+      <p class="detail" id="jenis"><strong>Jenis:</strong> Chord Mayor Terbuka (Open Major Chord)</p>
+      <p class="detail" id="posisi"><strong>Cara Memegang & Posisi Jari:</strong> Posisikan gitar nyaman di paha kanan (untuk pemain tangan kanan), siku kanan rileks di atas bodi gitar. Tekan senar 2 fret 1 dengan jari telunjuk, senar 4 fret 2 dengan jari tengah, dan senar 5 fret 3 dengan jari manis. Petik mulai dari senar 5 ke bawah.</p>
+      <pre id="diagram">Senar 1 (e): 0 (terbuka)
+Senar 2 (B): 1 (jari telunjuk)
+Senar 3 (G): 0 (terbuka)
+Senar 4 (D): 2 (jari tengah)
+Senar 5 (A): 3 (jari manis)
+Senar 6 (E): X (tidak dibunyikan)</pre>
+    </div>
+  </div>
+
+  <script>
+    const dataChord = {
+      C: {
+        judul: "Chord C Mayor (Open Chord)",
+        jenis: "Chord Mayor Terbuka (Open Major Chord)",
+        posisi: "Posisikan gitar sejajar dada/paha kanan dengan postur tegak rileks. Jari telunjuk di senar 2 fret 1, jari tengah di senar 4 fret 2, jari manis di senar 5 fret 3. Bunyikan dari senar ke-5 ke bawah.",
+        diagram: "e|---0---\nB|---1--- (Jari 1)\nG|---0---\nD|---2--- (Jari 2)\nA|---3--- (Jari 3)\nE|---x---"
+      },
+      G: {
+        judul: "Chord G Mayor (Open Chord)",
+        jenis: "Chord Mayor Terbuka (Open Major Chord)",
+        posisi: "Jaga pergelangan tangan kiri melengkung agar tidak menyentuh senar lain. Jari tengah di senar 6 fret 3, jari telunjuk di senar 5 fret 2, jari manis di senar 1 fret 3. Bunyikan seluruh senar (1–6).",
+        diagram: "e|---3--- (Jari 3)\nB|---0---\nG|---0---\nD|---0---\nA|---2--- (Jari 1)\nE|---3--- (Jari 2)"
+      },
+      Am: {
+        judul: "Chord A Minor (Open Minor Chord)",
+        jenis: "Chord Minor Terbuka (Open Minor Chord)",
+        posisi: "Tekan tepat di belakang fret (jangan di atas besi fret) agar suara bersih. Jari telunjuk di senar 2 fret 1, jari tengah di senar 4 fret 2, jari manis di senar 3 fret 2. Bunyikan dari senar ke-5 ke bawah.",
+        diagram: "e|---0---\nB|---1--- (Jari 1)\nG|---2--- (Jari 3)\nD|---2--- (Jari 2)\nA|---0---\nE|---x---"
+      },
+      F: {
+        judul: "Chord F Mayor (Mini F / Dasar)",
+        jenis: "Chord Mayor (Bentuk Mini / Pemula)",
+        posisi: "Gunakan ujung jari agar tidak meredam senar di bawahnya. Jari telunjuk menekan senar 1 & 2 fret 1, jari tengah di senar 3 fret 2, jari manis di senar 4 fret 3. Bunyikan senar 1–4.",
+        diagram: "e|---1--- (Jari 1)\nB|---1--- (Jari 1)\nG|---2--- (Jari 2)\nD|---3--- (Jari 3)\nA|---x---\nE|---x---"
+      }
+    };
+
+    function tampilChord(kode) {
+      const c = dataChord[kode];
+      document.getElementById("judul").innerText = c.judul;
+      document.getElementById("jenis").innerHTML = "<strong>Jenis:</strong> " + c.jenis;
+      document.getElementById("posisi").innerHTML = "<strong>Cara Memegang & Posisi Jari:</strong> " + c.posisi;
+      document.getElementById("diagram").innerText = c.diagram;
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Survei Kebiasaan Belajar - Portofolio Lalu Demiro Agha Pradana</title>
+  <!-- Import Library Chart.js untuk menampilkan grafik -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    body {
+      background-color: #f3f4f6;
+      color: #1f2937;
+      line-height: 1.6;
+      padding: 16px;
+    }
+
+    .container {
+      max-width: 720px;
+      margin: 0 auto;
+    }
+
+    /* Tombol Kembali */
+    .btn-back {
+      display: inline-block;
+      margin-bottom: 16px;
+      text-decoration: none;
+      color: #ea580c;
+      font-weight: 600;
+      font-size: 0.95rem;
+    }
+
+    .btn-back:hover {
+      text-decoration: underline;
+    }
+
+    /* Kartu Utama (Senada dengan desain portofolio) */
+    .card {
+      background-color: #ffffff;
+      border-radius: 16px;
+      padding: 24px;
+      margin-bottom: 20px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+    }
+
+    .hero-card {
+      background-color: #fdf6f0;
+      border-left: 6px solid #ea580c;
+    }
+
+    .badge {
+      color: #ea580c;
+      font-weight: 700;
+      font-size: 0.85rem;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      margin-bottom: 8px;
+      display: block;
+    }
+
+    h1 {
+      font-size: 1.6rem;
+      color: #111827;
+      margin-bottom: 12px;
+    }
+
+    h2 {
+      font-size: 1.2rem;
+      color: #111827;
+      margin-bottom: 14px;
+      border-bottom: 2px solid #fdf6f0;
+      padding-bottom: 8px;
+    }
+
+    .meta-info {
+      font-size: 0.9rem;
+      color: #4b5563;
+      margin-top: 12px;
+    }
+
+    /* Ringkasan Statistik */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+
+    .stat-box {
+      background-color: #fdf6f0;
+      padding: 16px 12px;
+      border-radius: 12px;
+      text-align: center;
+    }
+
+    .stat-number {
+      font-size: 1.4rem;
+      font-weight: 700;
+      color: #ea580c;
+    }
+
+    .stat-label {
+      font-size: 0.8rem;
+      color: #4b5563;
+      margin-top: 4px;
+    }
+
+    /* Tabel Data */
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 10px;
+      font-size: 0.95rem;
+    }
+
+    th, td {
+      padding: 12px;
+      text-align: left;
+      border-bottom: 1px solid #e5e7eb;
+    }
+
+    th {
+      background-color: #fdf6f0;
+      color: #9a3412;
+      font-weight: 600;
+    }
+
+    /* Wadah Grafik */
+    .chart-wrapper {
+      position: relative;
+      height: 280px;
+      width: 100%;
+      margin-top: 12px;
+    }
+
+    /* Daftar Kesimpulan */
+    ul.conclusion-list {
+      padding-left: 20px;
+    }
+
+    ul.conclusion-list li {
+      margin-bottom: 8px;
+      color: #374151;
+    }
+
+    /* Footer */
+    footer {
+      background-color: #111827;
+      color: #ffffff;
+      text-align: center;
+      padding: 20px;
+      border-radius: 16px;
+      font-size: 0.85rem;
+    }
+
+    @media (max-width: 480px) {
+      .stats-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <!-- Tombol Kembali ke Halaman Utama -->
+    <a href="index.html" class="btn-back">← Kembali ke Portofolio</a>
+
+    <!-- Header Proyek -->
+    <div class="card hero-card">
+      <span class="badge">MATEMATIKA • STATISTIKA</span>
+      <h1>Survei Kebiasaan Belajar</h1>
+      <p>
+        Proyek ini bertujuan mengumpulkan data mengenai durasi serta metode belajar teman sekelas, mengolahnya ke dalam tabel frekuensi, menyajikannya dalam bentuk diagram batang, dan menarik kesimpulan matematis sederhana.
+      </p>
+      <p class="meta-info"><strong>Kemampuan:</strong> Pengolahan data, grafik, analisis statistika dasar.</p>
+    </div>
+
+    <!-- Ringkasan Hasil -->
+    <div class="stats-grid">
+      <div class="stat-box">
+        <div class="stat-number">30</div>
+        <div class="stat-label">Total Responden</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-number">1–2 Jam</div>
+        <div class="stat-label">Modus Durasi Belajar</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-number">1,7 Jam</div>
+        <div class="stat-label">Rata-rata (Mean)</div>
+      </div>
+    </div>
+
+    <!-- Grafik Visualisasi -->
+    <div class="card">
+      <h2>Grafik Durasi Belajar per Hari</h2>
+      <div class="chart-wrapper">
+        <canvas id="grafikBelajar"></canvas>
+      </div>
+    </div>
+
+    <!-- Tabel Frekuensi -->
+    <div class="card">
+      <h2>Tabel Distribusi Frekuensi</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>Durasi Belajar / Hari</th>
+            <th>Jumlah Siswa</th>
+            <th>Persentase</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Kurang dari 1 jam</td>
+            <td>6 siswa</td>
+            <td>20%</td>
+          </tr>
+          <tr>
+            <td>1 – 2 jam</td>
+            <td>14 siswa</td>
+            <td>46,7%</td>
+          </tr>
+          <tr>
+            <td>2 – 3 jam</td>
+            <td>7 siswa</td>
+            <td>23,3%</td>
+          </tr>
+          <tr>
+            <td>Lebih dari 3 jam</td>
+            <td>3 siswa</td>
+            <td>10%</td>
+          </tr>
+          <tr>
+            <th>Total</th>
+            <th>30 siswa</th>
+            <th>100%</th>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- Kesimpulan Analisis -->
+    <div class="card">
+      <h2>Kesimpulan Analisis</h2>
+      <ul class="conclusion-list">
+        <li><strong>Mayoritas siswa (46,7%)</strong> memiliki kebiasaan belajar mandiri selama <strong>1 hingga 2 jam</strong> setiap hari di luar jam sekolah.</li>
+        <li>Hanya sebagian kecil siswa <strong>(10%)</strong> yang belajar lebih dari 3 jam per hari, umumnya menjelang ujian.</li>
+        <li>Rata-rata waktu belajar seluruh siswa di kelas berada di kisaran <strong>1,7 jam per hari</strong>.</li>
+      </ul>
+    </div>
+
+    <footer>
+      <p>© Portofolio Lalu Demiro Agha Pradana</p>
+    </footer>
+  </div>
+
+  <!-- Script untuk Merender Grafik -->
+  <script>
+    const ctx = document.getElementById('grafikBelajar').getContext('2d');
+    new Chart(ctx, {
+      type: 'bar',
+      data: {
+        labels: ['< 1 Jam', '1 - 2 Jam', '2 - 3 Jam', '> 3 Jam'],
+        datasets: [{
+          label: 'Jumlah Siswa',
+          data: [6, 14, 7, 3],
+          backgroundColor: [
+            '#fdba74',
+            '#ea580c', // Warna utama untuk nilai tertinggi (modus)
+            '#fb923c',
+            '#fed7aa'
+          ],
+          borderRadius: 8
+        }]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: {
+          legend: { display: false }
+        },
+        scales: {
+          y: {
+            beginAtZero: true,
+            ticks: { stepSize: 2 }
+          }
+        }
+      }
+    });
+  </script>
+
+</body>
+</html>
